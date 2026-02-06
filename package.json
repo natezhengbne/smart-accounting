@@ -1,0 +1,28 @@
+{
+  "name": "smart-accounting",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "db:studio": "bunx drizzle-kit studio",
+    "build:exe": "bun build --compile --minify --target=bun-windows-x64 ./src/index.ts --outfile ./dist/tron-bot.exe && bun -e \"import fs from 'fs'; fs.copyFileSync('.env.template', './dist/.env.template')\""
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.31.8"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@beycan/tron-tx-decoder": "^2.0.7",
+    "date-fns": "^4.1.0",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "grammy": "^1.39.3",
+    "hono": "^4.11.7",
+    "p-queue": "^9.1.0",
+    "tronweb": "^6.2.0"
+  }
+}
